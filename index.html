@@ -3,159 +3,140 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CineAI - AI Creative Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CineAI Studio</title>
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#0b1020;
-  color:white;
-}
-header{
-  padding:22px;
-  background:#121a30;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid #273451;
-}
-.logo{font-size:24px;font-weight:bold;color:#a78bfa}
-nav a{
-  color:#cbd5e1;
-  margin-left:15px;
-  text-decoration:none;
-  font-size:14px;
-}
-main{max-width:1050px;margin:auto;padding:25px}
-.hero{
-  padding:35px 25px;
-  border-radius:18px;
-  background:linear-gradient(120deg,#312e81,#581c87,#172554);
-  margin-bottom:25px;
-}
-.hero h1{font-size:32px;margin:0 0 12px}
-.hero p{color:#ddd6fe;line-height:1.6}
-button{
-  background:#8b5cf6;
-  border:0;
-  color:white;
-  padding:12px 18px;
-  border-radius:9px;
-  cursor:pointer;
-}
-h2{margin-top:30px}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:16px;
-}
-.card{
-  background:#151f36;
-  border:1px solid #293653;
-  padding:20px;
-  border-radius:14px;
-}
-.card h3{margin-top:0}
-.card p{color:#aab7cf;font-size:14px;line-height:1.5}
-textarea{
-  width:100%;
-  min-height:110px;
-  background:#111a2e;
-  color:white;
-  border:1px solid #394766;
-  padding:14px;
-  border-radius:10px;
-  resize:vertical;
-  margin:12px 0;
-}
-footer{
-  text-align:center;
-  color:#8290aa;
-  padding:30px;
-}
-@media(max-width:600px){
-  header{align-items:flex-start;gap:12px;flex-direction:column}
-  nav a{margin-left:0;margin-right:12px}
-  .hero h1{font-size:26px}
+body{margin:0;background:#0b1020;color:#fff;font-family:Arial}
+header{height:65px;background:#121a30;border-bottom:1px solid #293653;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+.logo{font-size:23px;font-weight:bold;color:#a78bfa}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+aside{width:220px;background:#10182c;padding:20px 12px;border-right:1px solid #293653}
+aside button{display:block;width:100%;text-align:left;background:transparent;color:#cbd5e1;margin:5px 0}
+aside button:hover,aside button.active{background:#30265a;color:white}
+main{flex:1;padding:28px;max-width:1100px}
+button{border:0;border-radius:9px;padding:12px;cursor:pointer}
+.primary{background:#8b5cf6;color:white}
+.card{background:#151f36;border:1px solid #293653;border-radius:14px;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.card p{color:#aab7cf;line-height:1.5;font-size:14px}
+h1{font-size:30px}
+h2{font-size:21px}
+.muted{color:#9caac2}
+textarea,input{width:100%;padding:13px;background:#0d1528;color:white;border:1px solid #394766;border-radius:9px;margin:10px 0}
+textarea{min-height:120px}
+.view{display:none}
+.view.active{display:block}
+footer{text-align:center;color:#8491a8;padding:30px}
+@media(max-width:650px){
+.layout{display:block}
+aside{width:100%;display:flex;overflow-x:auto;gap:5px;padding:10px}
+aside button{white-space:nowrap;width:auto}
+main{padding:18px}
 }
 </style>
 </head>
 <body>
-
 <header>
-  <div class="logo">🎬 CineAI</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#tools">AI Tools</a>
-    <a href="#movie">Movie Maker</a>
-  </nav>
+<div class="logo">🎬 CineAI</div>
+<div class="muted">AI Creative Studio</div>
 </header>
 
+<div class="layout">
+<aside>
+<button class="active" onclick="show('dashboard',this)">🏠 Dashboard</button>
+<button onclick="show('tools',this)">✨ AI Tools</button>
+<button onclick="show('movie',this)">🎬 Movie Maker</button>
+<button onclick="show('projects',this)">📁 My Projects</button>
+<button onclick="show('settings',this)">⚙️ Settings</button>
+</aside>
+
 <main>
-<section class="hero" id="home">
-  <h1>Your AI Creative Studio</h1>
-  <p>Create stories, images, videos and complete movies
-  with the power of Artificial Intelligence.</p>
-  <button onclick="document.getElementById('movie').scrollIntoView({behavior:'smooth'})">
-    Start Creating →
-  </button>
+<section id="dashboard" class="view active">
+<h1>Welcome to CineAI 👋</h1>
+<p class="muted">Your personal AI creation studio.</p>
+<div class="grid">
+<div class="card"><h2>✨ AI Tools</h2><p>Explore creative AI tools.</p><button class="primary" onclick="showById('tools')">Explore</button></div>
+<div class="card"><h2>🎬 Movie Maker</h2><p>Start planning your next movie.</p><button class="primary" onclick="showById('movie')">Create Movie</button></div>
+<div class="card"><h2>📁 My Projects</h2><p>View your saved ideas.</p><button class="primary" onclick="showById('projects')">Open Projects</button></div>
+</div>
 </section>
 
-<section id="tools">
-  <h2>✨ AI Tools</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>✍️ AI Script Writer</h3>
-      <p>Write creative stories and movie scripts.</p>
-    </div>
-    <div class="card">
-      <h3>🖼️ AI Image Generator</h3>
-      <p>Create images from text prompts.</p>
-    </div>
-    <div class="card">
-      <h3>🎥 AI Video Generator</h3>
-      <p>Turn creative ideas into video clips.</p>
-    </div>
-    <div class="card">
-      <h3>🎙️ AI Voice Generator</h3>
-      <p>Create voiceovers for your projects.</p>
-    </div>
-  </div>
+<section id="tools" class="view">
+<h1>✨ AI Tools</h1>
+<div class="grid">
+<div class="card"><h2>✍️ Script Writer</h2><p>Develop movie stories and scripts.</p><button class="primary" onclick="showById('movie')">Open</button></div>
+<div class="card"><h2>🖼️ Image Generator</h2><p>Plan images from text prompts.</p></div>
+<div class="card"><h2>🎥 Video Generator</h2><p>Plan cinematic video clips.</p></div>
+<div class="card"><h2>🎙️ Voice Generator</h2><p>Plan narration and voiceovers.</p></div>
+</div>
+<p class="muted">AI generation services will be connected in upcoming development steps.</p>
 </section>
 
-<section id="movie">
-  <h2>🎬 AI Movie Maker</h2>
-  <div class="card">
-    <h3>Create Your Movie</h3>
-    <p>Describe your movie idea below.</p>
-    <textarea id="idea"
-      placeholder="Example: A young hero saves the world from an alien invasion..."></textarea>
-    <button onclick="createMovie()">Create Project</button>
-    <p id="result"></p>
-  </div>
+<section id="movie" class="view">
+<h1>🎬 AI Movie Maker</h1>
+<div class="card">
+<h2>Start a New Movie</h2>
+<label>Movie title</label>
+<input id="title" placeholder="Enter movie title">
+<label>Movie idea</label>
+<textarea id="idea" placeholder="Describe your movie story..."></textarea>
+<button class="primary" onclick="saveProject()">Save Movie Project</button>
+<p id="message" class="muted"></p>
+</div>
+</section>
+
+<section id="projects" class="view">
+<h1>📁 My Projects</h1>
+<div id="projectList" class="grid"></div>
+</section>
+
+<section id="settings" class="view">
+<h1>⚙️ Settings</h1>
+<div class="card">
+<h2>About CineAI</h2>
+<p>Version 1.0 – Frontend Prototype</p>
+<p class="muted">AI services are not connected yet.</p>
+</div>
 </section>
 </main>
+</div>
 
-<footer>
-  © 2026 CineAI Studio | Made with creativity
-</footer>
+<footer>© 2026 CineAI Studio</footer>
 
 <script>
-function createMovie(){
-  const idea=document.getElementById("idea").value.trim();
-  const result=document.getElementById("result");
-
-  if(!idea){
-    result.textContent="Please enter your movie idea first.";
-    return;
-  }
-
-  result.textContent=
-    "Your movie project idea has been received! AI generation will be connected in a future update.";
+function show(id,btn){
+document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+document.querySelectorAll('aside button').forEach(b=>b.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+if(btn)btn.classList.add('active');
+if(id==='projects')renderProjects();
+}
+function showById(id){
+const buttons=[...document.querySelectorAll('aside button')];
+show(id,buttons.find(b=>b.getAttribute('onclick').includes("'"+id+"'")));
+}
+function saveProject(){
+const title=document.getElementById('title').value.trim();
+const idea=document.getElementById('idea').value.trim();
+const message=document.getElementById('message');
+if(!title||!idea){message.textContent='Please enter a title and movie idea.';return}
+let projects=JSON.parse(localStorage.getItem('cineai_projects')||'[]');
+projects.push({title,idea});
+localStorage.setItem('cineai_projects',JSON.stringify(projects));
+message.textContent='Project saved successfully on this device!';
+document.getElementById('title').value='';
+document.getElementById('idea').value='';
+}
+function renderProjects(){
+let projects=JSON.parse(localStorage.getItem('cineai_projects')||'[]');
+document.getElementById('projectList').innerHTML=projects.length?
+projects.map(p=>'<div class="card"><h2>'+escapeHTML(p.title)+'</h2><p>'+escapeHTML(p.idea)+'</p></div>').join(''):
+'<p class="muted">No projects saved yet. Create your first movie!</p>';
+}
+function escapeHTML(s){
+return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 </script>
-
 </body>
 </html>
